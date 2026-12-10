@@ -4,6 +4,8 @@ A [Dux Modular Shell (DMS)](https://github.com/duxlabs-dev/dux-shell) DankBar pl
 
 Instead of only seeing total `↓` / `↑` bandwidth, you can immediately see **which app, browser, or background system service** (including `root`/system daemons and UDP/QUIC traffic) is using your connection — right from DankBar and its live popout.
 
+![Network Monitor by App](screenshot.png)
+
 ## Why `nethogs` + `setcap`?
 
 Unprivileged Linux tools (reading `/proc/<pid>/fd` + `tcp_diag`) have two blind spots:
