@@ -22,6 +22,7 @@ Singleton {
     property int refreshInterval: 2
     property bool includeVirtual: false
     property int _consumerCount: 0
+    property bool _restarting: false
     property bool _runningEnabled: _consumerCount > 0
 
     readonly property string scriptPath: Qt.resolvedUrl("../scripts/nethogs_monitor.py").toString().replace(/^file:\/\//, "")
@@ -46,7 +47,7 @@ Singleton {
     }
 
     function restartMonitor() {
-        monitorProcess.running = false;
+        _restarting = true;
         restartTimer.restart();
     }
 
@@ -86,15 +87,14 @@ Singleton {
         interval: 250
         repeat: false
         onTriggered: {
-            if (root._runningEnabled)
-                monitorProcess.running = true;
+            root._restarting = false;
         }
     }
 
     Process {
         id: monitorProcess
         command: root._buildCommand()
-        running: root._runningEnabled
+        running: root._runningEnabled && !root._restarting
 
         stdout: SplitParser {
             onRead: line => {

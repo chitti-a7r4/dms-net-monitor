@@ -335,7 +335,7 @@ PluginComponent {
                         text: root.groupByApp ? "Grouped" : "PIDs"
                         iconName: root.groupByApp ? "layers" : "format_list_numbered"
                         variant: "tonal"
-                        buttonHeight: 28
+                        buttonHeight: Theme.buttonHeightXXS
                         onClicked: root.groupByApp = !root.groupByApp
                     }
                 }
@@ -387,7 +387,7 @@ PluginComponent {
                             width: parent.width
                             text: NetHogService.setupCommand
                             font.pixelSize: Theme.fontSizeSmall
-                            font.family: "monospace"
+                            font.family: Theme.monoFontFamily
                             color: Theme.onErrorContainer
                             wrapMode: Text.WrapAnywhere
                         }
@@ -398,7 +398,7 @@ PluginComponent {
                 StyledRect {
                     visible: NetHogService.status === "ok" && bodyCol.displayedRows.length === 0
                     width: parent.width
-                    height: 110
+                    height: Theme.listItemHeight * 2
                     radius: Theme.cornerRadius
                     color: Theme.cardSurface
 
@@ -408,7 +408,7 @@ PluginComponent {
 
                         DIcon {
                             name: "wifi_tethering"
-                            size: 26
+                            size: Theme.iconSize
                             color: Theme.surfaceVariantText
                             anchors.horizontalCenter: parent.horizontalCenter
                         }
@@ -423,11 +423,11 @@ PluginComponent {
                 }
 
                 // Live Per-App / Per-Process List
-                ListView {
+                DListView {
                     id: trafficList
                     visible: bodyCol.displayedRows.length > 0
                     width: parent.width
-                    height: Math.min(340, Math.max(120, contentHeight))
+                    height: Math.min(Theme.listItemHeight * 6, Math.max(Theme.listItemHeight * 2, contentHeight))
                     clip: true
                     spacing: Theme.spacingXS
                     model: bodyCol.displayedRows
@@ -437,7 +437,7 @@ PluginComponent {
                         required property int index
 
                         width: trafficList.width
-                        height: 54
+                        height: Theme.listItemHeight
                         radius: Theme.cornerRadius
                         color: rowMouse.containsMouse ? Theme.chipSurface : Theme.cardSurface
 
@@ -468,14 +468,14 @@ PluginComponent {
 
                             DIcon {
                                 name: root.iconForApp(modelData)
-                                size: 20
+                                size: Theme.iconSizeMedium
                                 color: modelData.isSystem ? Theme.warning : Theme.primary
                                 Layout.alignment: Qt.AlignVCenter
                             }
 
                             ColumnLayout {
                                 Layout.fillWidth: true
-                                spacing: 2
+                                spacing: Theme.spacingXXS
 
                                 RowLayout {
                                     Layout.fillWidth: true
@@ -492,16 +492,16 @@ PluginComponent {
 
                                     StyledRect {
                                         visible: root.showSystemTag && !!modelData.isSystem
-                                        implicitWidth: sysTxt.implicitWidth + 10
-                                        implicitHeight: 16
-                                        radius: 8
+                                        implicitWidth: sysTxt.implicitWidth + Theme.spacingS * 2
+                                        implicitHeight: Theme.iconSizeSmall
+                                        radius: Theme.cornerRadiusFull
                                         color: modelData.isUnknown ? Theme.chipSurface : Theme.warningHover
 
                                         StyledText {
                                             id: sysTxt
                                             anchors.centerIn: parent
                                             text: modelData.isUnknown ? "short-lived" : modelData.user
-                                            font.pixelSize: 10
+                                            font.pixelSize: Theme.fontSizeSmall
                                             font.weight: Theme.fontWeightMedium
                                             color: modelData.isUnknown ? Theme.surfaceVariantText : Theme.warning
                                         }
@@ -526,11 +526,11 @@ PluginComponent {
 
                             ColumnLayout {
                                 Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                                spacing: 2
+                                spacing: Theme.spacingXXS
 
                                 Row {
                                     Layout.alignment: Qt.AlignRight
-                                    spacing: 4
+                                    spacing: Theme.spacingXS
 
                                     StyledText {
                                         text: "↑"
@@ -550,7 +550,7 @@ PluginComponent {
 
                                 Row {
                                     Layout.alignment: Qt.AlignRight
-                                    spacing: 4
+                                    spacing: Theme.spacingXS
 
                                     StyledText {
                                         text: "↓"
@@ -577,16 +577,16 @@ PluginComponent {
                             anchors.bottom: parent.bottom
                             anchors.leftMargin: Theme.spacingM
                             anchors.rightMargin: Theme.spacingM
-                            anchors.bottomMargin: 4
-                            height: 2
-                            radius: 1
+                            anchors.bottomMargin: Theme.spacingXS
+                            height: Theme.spacingXXS
+                            radius: Theme.cornerRadiusXXS
                             color: Theme.outlineVariant
                             opacity: 0.45
 
                             Rectangle {
                                 width: parent.width * shareRatio
                                 height: parent.height
-                                radius: 1
+                                radius: Theme.cornerRadiusXXS
                                 color: root.sortMode === "rx" ? Theme.info : (root.sortMode === "tx" ? Theme.error : Theme.primary)
                             }
                         }
@@ -609,7 +609,7 @@ PluginComponent {
                         text: "System Monitor"
                         iconName: "monitoring"
                         variant: "tonal"
-                        buttonHeight: 28
+                        buttonHeight: Theme.buttonHeightXXS
                         onClicked: {
                             popoutCol.closePopout?.();
                             root.popoutService?.showProcessListModal();

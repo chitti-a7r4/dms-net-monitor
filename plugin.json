@@ -2,7 +2,7 @@
     "$schema": "https://raw.githubusercontent.com/duxlabs-dev/dux-shell/master/PLUGINS/plugin-schema.json",
     "id": "netProcessMonitor",
     "name": "Network Monitor by App",
-    "description": "Live per-app upload and download speeds in DankBar powered by nethogs (TCP+UDP, user & system services)",
+    "description": "Live per-app upload and download speeds in DankBar via nethogs (TCP+UDP, user & system services; requires running sudo setcap cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace=eip on nethogs)",
     "version": "1.0.0",
     "license": "MIT",
     "author": "chitti-a7r4",
@@ -14,7 +14,7 @@
     "component": "./NetProcessMonitorWidget.qml",
     "settings": "./NetProcessMonitorSettings.qml",
     "icon": "swap_vert",
-    "requires_dms": ">=1.4.0",
+    "requires_dms": ">=2.0.0",
     "dependencies": [
         "nethogs",
         "python3"
