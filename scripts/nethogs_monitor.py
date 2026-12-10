@@ -316,8 +316,8 @@ def main() -> int:
     if not nethogs_bin:
         emit({
             "status": "needs_setup",
-            "error": "nethogs binary not found. Install it and grant capture capabilities.",
-            "command": "sudo apt install -y nethogs && sudo setcap \"cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace=eip\" /usr/sbin/nethogs",
+            "error": "nethogs binary not found. Install nethogs with your package manager, then grant capture capabilities:",
+            "command": "sudo setcap \"cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace=eip\" \"$(command -v nethogs || echo /usr/sbin/nethogs)\"",
         })
         return 1
 

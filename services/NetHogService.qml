@@ -131,6 +131,7 @@ Singleton {
             if (root._runningEnabled) {
                 if (root.status !== "needs_setup")
                     root.status = "error";
+                root._restarting = true;
                 restartTimer.interval = root.status === "needs_setup" ? 5000 : 1500;
                 restartTimer.restart();
             }
